@@ -5,8 +5,13 @@
 #include <stdexcept>
 #include <cstdlib>
 
-const uint32_t WIDTH = 800;
+const uint32_t WIDTH  = 800;
 const uint32_t HEIGHT = 600;
+
+const std::vector<const char*> validationLayers = 
+{
+
+}
 
 class MyTriangleApp
 {
@@ -18,6 +23,7 @@ class MyTriangleApp
   private:
     
     GLFWwindow* window;
+    VkInstance  instance;
 
     void  initWindow();
 
@@ -25,7 +31,7 @@ class MyTriangleApp
     
     void  mainloop();
 
-    void cleanup();
+    void  cleanup();
   
 };
 
