@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/vpelc/scop/build",
+  "command": "/usr/bin/c++  -I/home/vpelc/scop/include -I/home/vpelc/scop/include/setup -I/home/vpelc/scop/include/frames -I/home/vpelc/scop/include/pipeline -isystem /home/vpelc/glm-test -g -std=gnu++20 -Wall -Wextra -Werror -g2 -D_GLIBCXX_DEBUG -o CMakeFiles/scop.dir/src/main.cpp.o -c /home/vpelc/scop/src/main.cpp",
+  "file": "/home/vpelc/scop/src/main.cpp",
+  "output": "CMakeFiles/scop.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/vpelc/scop/build",
+  "command": "/usr/bin/c++  -I/home/vpelc/scop/include -I/home/vpelc/scop/include/setup -I/home/vpelc/scop/include/frames -I/home/vpelc/scop/include/pipeline -isystem /home/vpelc/glm-test -g -std=gnu++20 -Wall -Wextra -Werror -g2 -D_GLIBCXX_DEBUG -o CMakeFiles/scop.dir/src/0_setup/0_baseCode.cpp.o -c /home/vpelc/scop/src/0_setup/0_baseCode.cpp",
+  "file": "/home/vpelc/scop/src/0_setup/0_baseCode.cpp",
+  "output": "CMakeFiles/scop.dir/src/0_setup/0_baseCode.cpp.o"
+}
+]
