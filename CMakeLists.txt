@@ -11,7 +11,7 @@ find_package(glfw3 REQUIRED)
 add_executable(scop 
 	src/main.cpp
   src/0_setup/0_baseCode.cpp
-  #	src/0_setup/1_validationLayers.cpp
+  src/0_setup/1_validationLayers.cpp
   #src/0_setup/2_windowSurface.cpp
   #src/0_setup/3_physicalDevice.cpp
   #src/0_setup/4_logicalDevice.cpp

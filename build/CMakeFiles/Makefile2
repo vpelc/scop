@@ -81,12 +81,12 @@ clean: CMakeFiles/scop.dir/clean
 CMakeFiles/scop.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scop.dir/build.make CMakeFiles/scop.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scop.dir/build.make CMakeFiles/scop.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vpelc/scop/build/CMakeFiles --progress-num=1,2,3 "Built target scop"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vpelc/scop/build/CMakeFiles --progress-num=1,2,3,4 "Built target scop"
 .PHONY : CMakeFiles/scop.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/scop.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vpelc/scop/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vpelc/scop/build/CMakeFiles 4
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/scop.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/vpelc/scop/build/CMakeFiles 0
 .PHONY : CMakeFiles/scop.dir/rule

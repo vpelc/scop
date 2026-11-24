@@ -153,6 +153,30 @@ src/0_setup/0_baseCode.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/scop.dir/build.make CMakeFiles/scop.dir/src/0_setup/0_baseCode.cpp.s
 .PHONY : src/0_setup/0_baseCode.cpp.s
 
+src/0_setup/1_validationLayers.o: src/0_setup/1_validationLayers.cpp.o
+.PHONY : src/0_setup/1_validationLayers.o
+
+# target to build an object file
+src/0_setup/1_validationLayers.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scop.dir/build.make CMakeFiles/scop.dir/src/0_setup/1_validationLayers.cpp.o
+.PHONY : src/0_setup/1_validationLayers.cpp.o
+
+src/0_setup/1_validationLayers.i: src/0_setup/1_validationLayers.cpp.i
+.PHONY : src/0_setup/1_validationLayers.i
+
+# target to preprocess a source file
+src/0_setup/1_validationLayers.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scop.dir/build.make CMakeFiles/scop.dir/src/0_setup/1_validationLayers.cpp.i
+.PHONY : src/0_setup/1_validationLayers.cpp.i
+
+src/0_setup/1_validationLayers.s: src/0_setup/1_validationLayers.cpp.s
+.PHONY : src/0_setup/1_validationLayers.s
+
+# target to generate assembly for a file
+src/0_setup/1_validationLayers.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/scop.dir/build.make CMakeFiles/scop.dir/src/0_setup/1_validationLayers.cpp.s
+.PHONY : src/0_setup/1_validationLayers.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -189,6 +213,9 @@ help:
 	@echo "... src/0_setup/0_baseCode.o"
 	@echo "... src/0_setup/0_baseCode.i"
 	@echo "... src/0_setup/0_baseCode.s"
+	@echo "... src/0_setup/1_validationLayers.o"
+	@echo "... src/0_setup/1_validationLayers.i"
+	@echo "... src/0_setup/1_validationLayers.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

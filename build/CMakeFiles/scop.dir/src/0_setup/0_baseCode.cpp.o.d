@@ -31,8 +31,9 @@ CMakeFiles/scop.dir/src/0_setup/0_baseCode.cpp.o: \
  /usr/include/vk_video/vulkan_video_codec_h264std_decode.h \
  /usr/include/vk_video/vulkan_video_codec_h265std_decode.h \
  /usr/include/GL/gl.h /usr/include/GL/glext.h \
- /usr/include/KHR/khrplatform.h /usr/include/c++/13/iostream \
- /usr/include/c++/13/bits/requires_hosted.h \
+ /usr/include/KHR/khrplatform.h \
+ /home/vpelc/scop/src/0_setup/../../include/0_setup/1_validationLayers.hpp \
+ /usr/include/c++/13/iostream /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
@@ -175,4 +176,17 @@ CMakeFiles/scop.dir/src/0_setup/0_baseCode.cpp.o: \
  /usr/include/c++/13/bits/locale_facets.tcc \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
- /usr/include/c++/13/bits/istream.tcc
+ /usr/include/c++/13/bits/istream.tcc /usr/include/c++/13/vector \
+ /usr/include/c++/13/bits/stl_uninitialized.h \
+ /usr/include/c++/13/bits/stl_vector.h \
+ /usr/include/c++/13/bits/stl_bvector.h \
+ /usr/include/c++/13/bits/vector.tcc /usr/include/c++/13/debug/vector \
+ /usr/include/c++/13/debug/safe_sequence.h \
+ /usr/include/c++/13/debug/safe_base.h \
+ /usr/include/c++/13/ext/concurrence.h \
+ /usr/include/c++/13/debug/safe_sequence.tcc \
+ /usr/include/c++/13/debug/safe_container.h \
+ /usr/include/c++/13/debug/safe_iterator.h \
+ /usr/include/c++/13/debug/safe_iterator.tcc \
+ /usr/include/vulkan/vulkan_core.h /usr/include/c++/13/cstring \
+ /usr/include/string.h /usr/include/strings.h /usr/include/c++/13/cstdint

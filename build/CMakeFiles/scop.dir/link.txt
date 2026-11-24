@@ -1,1 +1,1 @@
-/usr/bin/c++ -g CMakeFiles/scop.dir/src/main.cpp.o CMakeFiles/scop.dir/src/0_setup/0_baseCode.cpp.o -o scop  /usr/lib/x86_64-linux-gnu/libvulkan.so /usr/lib/x86_64-linux-gnu/libglfw.so.3.3 
+/usr/bin/c++ -g CMakeFiles/scop.dir/src/main.cpp.o CMakeFiles/scop.dir/src/0_setup/0_baseCode.cpp.o CMakeFiles/scop.dir/src/0_setup/1_validationLayers.cpp.o -o scop  /usr/lib/x86_64-linux-gnu/libvulkan.so /usr/lib/x86_64-linux-gnu/libglfw.so.3.3 
