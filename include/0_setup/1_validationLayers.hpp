@@ -25,11 +25,26 @@ const std::vector<const char*> validationLayers = {
 class ValidationLayers
 {
   
+  
   public:
-
+                              ~ValidationLayers();
     bool                      checkValidationLayerSupport();
     std::vector<const char*>  getRequiredExtensions();
+    void                      setupDebugMessenger(const VkInstance);
+    void                      populateDebugMessengerCreateInfo(
+                                  VkDebugUtilsMessengerCreateInfoEXT& createInfo);
+    VkResult                  CreateDebugUtilsMessengerEXT(VkInstance instance, 
+                                  const VkDebugUtilsMessengerCreateInfoEXT* pCreateInfo, 
+                                  const VkAllocationCallbacks* pAllocator, 
+                                  VkDebugUtilsMessengerEXT* pDebugMessenger);
+    void                      DestroyDebugUtilsMessengerEXT(VkInstance instance, 
+                                  VkDebugUtilsMessengerEXT debugMessenger, 
+                                  const VkAllocationCallbacks* pAllocator);
+
+
   private:
+    VkInstance                instance        = VK_NULL_HANDLE;
+    VkDebugUtilsMessengerEXT  debugMessenger  = VK_NULL_HANDLE;
 
       
 

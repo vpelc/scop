@@ -20,26 +20,11 @@ void  MyTriangleApp::initWindow()
 
 void  MyTriangleApp::initVulkan()
 {
-  ValidationLayers  layers;
   createInstance(layers);
-  setupDebugMessenger();
+  layers.setupDebugMessenger(instance);
 }
 
-void  setupDebugMessenger()
-{
-  if (!enableValidationLayers) return;
 
-  VkDebugUtilsMessengerCreateInfoEXT createInfo{};
-  createInfo.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT;
-  createInfo.messageSeverity = VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT
-                                | VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT
-                                | VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT ;
-  createInfo.messageType = VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT
-                            | VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT
-                            | VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
-  createInfo.pfnUserCallback = debugCallback;
-  createInfo.pUserData = nullptr; //Optional
-}
 
 void  MyTriangleApp::mainloop()
 {
@@ -59,7 +44,7 @@ void  MyTriangleApp::cleanup()
 }
 
 //void  Instance::Instance(vk_context &ctx) : ctx(ctx)
-void  MyTriangleApp::createInstance( ValidationLayers layers)
+void  MyTriangleApp::createInstance( ValidationLayers &layers)
 {
   if (enableValidationLayers && !layers.checkValidationLayerSupport()) 
   {
@@ -82,23 +67,39 @@ void  MyTriangleApp::createInstance( ValidationLayers layers)
   createInfo.enabledExtensionCount = static_cast<uint32_t>(extensions.size());
   createInfo.ppEnabledExtensionNames = extensions.data();
 
-  uint32_t      glfwExtensionCount = 0;
-  const char**  glfwExtensions;
+  // uint32_t      glfwExtensionCount = 0;
+  // const char**  glfwExtensions;
 
-  glfwExtensions  = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
+  // glfwExtensions  = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
   
-  createInfo.enabledExtensionCount    = glfwExtensionCount;
-  createInfo.ppEnabledExtensionNames  = glfwExtensions;
-  createInfo.enabledLayerCount        = 0;
+  // createInfo.enabledExtensionCount    = glfwExtensionCount;
+  // createInfo.ppEnabledExtensionNames  = glfwExtensions;
+  // createInfo.enabledLayerCount        = 0;
 
+  // if (enableValidationLayers)
+  // {
+  //   createInfo.enabledLayerCount = static_cast<uint32_t>(validationLayers.size());
+  //   createInfo.ppEnabledLayerNames = validationLayers.data();
+  // }
+  // else 
+  // {
+  //   createInfo.enabledLayerCount = 0;
+  // }
+
+  VkDebugUtilsMessengerCreateInfoEXT debugCreateInfo{};
   if (enableValidationLayers)
   {
     createInfo.enabledLayerCount = static_cast<uint32_t>(validationLayers.size());
     createInfo.ppEnabledLayerNames = validationLayers.data();
+
+    layers.populateDebugMessengerCreateInfo(debugCreateInfo);
+    createInfo.pNext = (VkDebugUtilsMessengerCreateInfoEXT*) &debugCreateInfo;
   }
   else 
   {
     createInfo.enabledLayerCount = 0;
+
+    createInfo.pNext = nullptr;
   }
 
   // VkResult result = vkCreateInstance(&createInfo, nullptr, &instance);

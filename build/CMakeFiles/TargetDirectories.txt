@@ -1,3 +1,0 @@
-/home/vpelc/scop/build/CMakeFiles/scop.dir
-/home/vpelc/scop/build/CMakeFiles/edit_cache.dir
-/home/vpelc/scop/build/CMakeFiles/rebuild_cache.dir

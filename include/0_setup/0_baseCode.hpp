@@ -12,6 +12,7 @@
 #include <cstdlib>
 #include <cstdint>
 #include <vector>
+#include <optional>
 
 const uint32_t WIDTH  = 800;
 const uint32_t HEIGHT = 600;
@@ -38,8 +39,9 @@ class MyTriangleApp
 
   private:
     
-    GLFWwindow* window;
-    VkInstance  instance;
+    GLFWwindow*       window;
+    ValidationLayers  layers;
+    VkInstance        instance;
     
 
     void  initWindow();
@@ -50,7 +52,7 @@ class MyTriangleApp
 
     void  cleanup();
     
-    void  createInstance(ValidationLayers layers);
+    void  createInstance(ValidationLayers& layers);
 };
 
 
