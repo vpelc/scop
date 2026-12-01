@@ -7,6 +7,10 @@
 
 
 #include "1_validationLayers.hpp"
+#include "2_physicalDevice.hpp"
+#include "3_logicalDevice.hpp"
+#include "vk_context.hpp"
+
 #include <iostream>
 #include <stdexcept>
 #include <cstdlib>
@@ -17,18 +21,18 @@
 const uint32_t WIDTH  = 800;
 const uint32_t HEIGHT = 600;
 
-/*lass Instance
+class Instance
 {
 
   public:
 
-    Instance(vk_context &);
+    Instance(vk_context &, ValidationLayers &);
     ~Instance();
   
   private:
 
     vk_context &ctx;
-};*/
+};
 
 class MyTriangleApp
 {
@@ -39,9 +43,12 @@ class MyTriangleApp
 
   private:
     
-    GLFWwindow*       window;
-    ValidationLayers  layers;
-    VkInstance        instance;
+    GLFWwindow*             window;
+    vk_context              ctx;
+    std::optional<Instance> instance;
+    ValidationLayers        layers;
+    std::optional<PhysicalDevice> physicalDevice;
+    std::optional<LogicalDevice>  logicalDevice;
     
 
     void  initWindow();
@@ -52,7 +59,7 @@ class MyTriangleApp
 
     void  cleanup();
     
-    void  createInstance(ValidationLayers& layers);
+    // void  createInstance(ValidationLayers& layers);
 };
 
 

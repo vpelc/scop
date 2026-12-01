@@ -1,4 +1,4 @@
-#include "../../include/0_setup/1_validationLayers.hpp"
+#include "0_setup/1_validationLayers.hpp"
 
 bool  ValidationLayers::checkValidationLayerSupport()
 {
@@ -111,5 +111,5 @@ void  ValidationLayers::DestroyDebugUtilsMessengerEXT(VkInstance instance,
 ValidationLayers::~ValidationLayers() 
 {
   if (enableValidationLayers)
-        DestroyDebugUtilsMessengerEXT(instance,                                               r, nullptr);
+        DestroyDebugUtilsMessengerEXT(instance, debugMessenger, nullptr);
 }

@@ -1,4 +1,4 @@
-#include "../../include/0_setup/0_baseCode.hpp"
+#include "0_setup/0_baseCode.hpp"
 
 void  MyTriangleApp::run()
 {
@@ -20,8 +20,10 @@ void  MyTriangleApp::initWindow()
 
 void  MyTriangleApp::initVulkan()
 {
-  createInstance(layers);
-  layers.setupDebugMessenger(instance);
+  instance.emplace(ctx, layers);
+  layers.setupDebugMessenger(ctx.instance);
+  physicalDevice.emplace(ctx);
+  logicalDevice.emplace(ctx);
 }
 
 
@@ -36,15 +38,15 @@ void  MyTriangleApp::mainloop()
 
 void  MyTriangleApp::cleanup()
 {
-  vkDestroyInstance(instance, nullptr); //should be destroyed last
+  // vkDestroyInstance(instance, nullptr); //should be destroyed last
 
   glfwDestroyWindow(window);
 
   glfwTerminate();
 }
 
-//void  Instance::Instance(vk_context &ctx) : ctx(ctx)
-void  MyTriangleApp::createInstance( ValidationLayers &layers)
+// void  MyTriangleApp::createInstance( ValidationLayers &layers)
+Instance::Instance(vk_context &ctx, ValidationLayers &layers) : ctx(ctx)
 {
   if (enableValidationLayers && !layers.checkValidationLayerSupport()) 
   {
@@ -67,25 +69,6 @@ void  MyTriangleApp::createInstance( ValidationLayers &layers)
   createInfo.enabledExtensionCount = static_cast<uint32_t>(extensions.size());
   createInfo.ppEnabledExtensionNames = extensions.data();
 
-  // uint32_t      glfwExtensionCount = 0;
-  // const char**  glfwExtensions;
-
-  // glfwExtensions  = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
-  
-  // createInfo.enabledExtensionCount    = glfwExtensionCount;
-  // createInfo.ppEnabledExtensionNames  = glfwExtensions;
-  // createInfo.enabledLayerCount        = 0;
-
-  // if (enableValidationLayers)
-  // {
-  //   createInfo.enabledLayerCount = static_cast<uint32_t>(validationLayers.size());
-  //   createInfo.ppEnabledLayerNames = validationLayers.data();
-  // }
-  // else 
-  // {
-  //   createInfo.enabledLayerCount = 0;
-  // }
-
   VkDebugUtilsMessengerCreateInfoEXT debugCreateInfo{};
   if (enableValidationLayers)
   {
@@ -102,7 +85,8 @@ void  MyTriangleApp::createInstance( ValidationLayers &layers)
     createInfo.pNext = nullptr;
   }
 
-  // VkResult result = vkCreateInstance(&createInfo, nullptr, &instance);
-  if ( vkCreateInstance(&createInfo, nullptr, &instance) != VK_SUCCESS)
+  if ( vkCreateInstance(&createInfo, nullptr, &ctx.instance) != VK_SUCCESS)
     throw std::runtime_error("failed to create instance!");
 }
+
+Instance::~Instance() { vkDestroyInstance(ctx.instance, nullptr); }

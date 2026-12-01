@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <vector>
+#include <stdexcept>
 #include <vulkan/vulkan_core.h>
 #include <cstring>
 
@@ -27,6 +28,7 @@ class ValidationLayers
   
   
   public:
+  
                               ~ValidationLayers();
     bool                      checkValidationLayerSupport();
     std::vector<const char*>  getRequiredExtensions();

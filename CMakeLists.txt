@@ -12,9 +12,9 @@ add_executable(scop
 	src/main.cpp
   src/0_setup/0_baseCode.cpp
   src/0_setup/1_validationLayers.cpp
+  src/0_setup/2_physicalDevice.cpp
+  src/0_setup/3_logicalDevice.cpp
   #src/0_setup/2_windowSurface.cpp
-  #src/0_setup/3_physicalDevice.cpp
-  #src/0_setup/4_logicalDevice.cpp
   #src/0_setup/5_swapChain.cpp
   #src/0_setup/6_imageViews.cpp
   #src/1_pipeline/0_renderPass.cpp
@@ -31,4 +31,7 @@ target_include_directories(scop PRIVATE include/frames)
 target_include_directories(scop PRIVATE include/pipeline)
 target_include_directories(scop SYSTEM PRIVATE ${Vulkan_INCLUDE_DIR})
 target_link_libraries(scop PRIVATE Vulkan::Vulkan glfw)
-target_compile_options(scop PRIVATE -Wall -Wextra -Werror -g2 -D_GLIBCXX_DEBUG)
+target_compile_options(scop PRIVATE -Wall -Wextra -Werror
+$<$<CONFIG:Debug>:-g3>
+$<$<CONFIG:Debug>:-O0>
+)
