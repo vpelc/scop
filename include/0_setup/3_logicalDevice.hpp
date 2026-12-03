@@ -6,17 +6,21 @@
 #include "queueFamilies.hpp"
 #include "1_validationLayers.hpp"
 
+#include <set>
 
 class LogicalDevice
 {
+	
+	private:
+
+		vk_context	&ctx;
+
 	public:
 
 		LogicalDevice(vk_context &ctx);
 		~LogicalDevice();
 
-	private:
 
-		vk_context	&ctx;
 };
 
 

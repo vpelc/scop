@@ -9,6 +9,7 @@
 #include "1_validationLayers.hpp"
 #include "2_physicalDevice.hpp"
 #include "3_logicalDevice.hpp"
+#include "1_presentation/0_windowSurface.hpp"
 #include "vk_context.hpp"
 
 #include <iostream>
@@ -37,10 +38,6 @@ class Instance
 class MyTriangleApp
 {
 
-  public:
-    
-    void    run();
-
   private:
     
     GLFWwindow*             window;
@@ -49,6 +46,7 @@ class MyTriangleApp
     ValidationLayers        layers;
     std::optional<PhysicalDevice> physicalDevice;
     std::optional<LogicalDevice>  logicalDevice;
+    std::optional<WindowSurface>  windowSurface;
     
 
     void  initWindow();
@@ -59,7 +57,11 @@ class MyTriangleApp
 
     void  cleanup();
     
-    // void  createInstance(ValidationLayers& layers);
+    // void  createInstance(ValidationLayers& layers); 
+    
+  public:
+    
+    void    run();
 };
 
 

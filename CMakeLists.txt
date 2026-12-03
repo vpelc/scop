@@ -14,7 +14,8 @@ add_executable(scop
   src/0_setup/1_validationLayers.cpp
   src/0_setup/2_physicalDevice.cpp
   src/0_setup/3_logicalDevice.cpp
-  #src/0_setup/2_windowSurface.cpp
+  src/1_presentation/0_windowSurface.cpp
+  src/1_presentation/1_swapChain.cpp
   #src/0_setup/5_swapChain.cpp
   #src/0_setup/6_imageViews.cpp
   #src/1_pipeline/0_renderPass.cpp
@@ -26,7 +27,8 @@ add_executable(scop
 
 target_include_directories(scop SYSTEM PRIVATE $ENV{HOME}/glm-test)
 target_include_directories(scop PRIVATE include)
-target_include_directories(scop PRIVATE include/setup)
+target_include_directories(scop PRIVATE include/0_setup)
+target_include_directories(scop PRIVATE include/1_presentation)
 target_include_directories(scop PRIVATE include/frames)
 target_include_directories(scop PRIVATE include/pipeline)
 target_include_directories(scop SYSTEM PRIVATE ${Vulkan_INCLUDE_DIR})

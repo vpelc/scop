@@ -11,7 +11,7 @@ PhysicalDevice::PhysicalDevice(vk_context &ctx) : ctx(ctx)
 	std::vector<VkPhysicalDevice> devices(deviceCount);
 	vkEnumeratePhysicalDevices(ctx.instance, &deviceCount, devices.data());
 	
-	pickMostSuitableDevice(devices);
+	pickMostSuitableDevice(devices, ctx.surface);
 
 	VkPhysicalDeviceProperties	deviceProperties;
 	vkGetPhysicalDeviceProperties(ctx.physicalDevice, &deviceProperties);
@@ -24,13 +24,14 @@ PhysicalDevice::PhysicalDevice(vk_context &ctx) : ctx(ctx)
 	Used with rateDeviceSuitability() : rating designed in this function
 */
 
-void	PhysicalDevice::pickMostSuitableDevice(std::vector<VkPhysicalDevice> devices)
+void	PhysicalDevice::pickMostSuitableDevice
+			(std::vector<VkPhysicalDevice> devices, VkSurfaceKHR &surface)
 {
 	std::multimap<int, VkPhysicalDevice> candidates;
 
 	for (const auto& device : devices) 
 	{
-		int score = rateDeviceSuitability(device);
+		int score = rateDeviceSuitability(device, surface);
 		candidates.insert(std::make_pair(score, device));
 	}
 
@@ -40,7 +41,8 @@ void	PhysicalDevice::pickMostSuitableDevice(std::vector<VkPhysicalDevice> device
 		throw std::runtime_error("failed to find a suitable GPU!");
 }
 
-int		PhysicalDevice::rateDeviceSuitability(VkPhysicalDevice device)
+int		PhysicalDevice::rateDeviceSuitability
+			(VkPhysicalDevice device, VkSurfaceKHR &surface)
 {
 	VkPhysicalDeviceProperties	deviceProperties;
 	VkPhysicalDeviceFeatures	deviceFeatures;
@@ -48,7 +50,17 @@ int		PhysicalDevice::rateDeviceSuitability(VkPhysicalDevice device)
 	vkGetPhysicalDeviceProperties(device, &deviceProperties);
 	vkGetPhysicalDeviceFeatures(device, &deviceFeatures);
 
-	QueueFamilyIndices indices = findQueueFamilies(device);
+	QueueFamilyIndices indices = findQueueFamilies(device, surface);
+
+	bool extensionsSupported = checkDeviceExtensionSupport(device);
+
+	bool swapChainAdequate = false;
+	if (extensionsSupported)
+	{
+		SwapChainSupportDetails swapChainSupport = SwapChain::querySwapChainSupport(device, surface);
+		swapChainAdequate = !swapChainSupport.formats.empty()
+		&& !swapChainSupport.presentModes.empty();
+	}
 
 	int score = 0;
 
@@ -57,7 +69,8 @@ int		PhysicalDevice::rateDeviceSuitability(VkPhysicalDevice device)
 	
 	score += deviceProperties.limits.maxImageDimension2D;
 
-	if(!deviceFeatures.geometryShader || !indices.isComplete())
+	if(!deviceFeatures.geometryShader || !indices.isComplete()
+		|| !extensionsSupported || !swapChainAdequate)
 		return 0;
 	
 	return score;
@@ -68,12 +81,13 @@ int		PhysicalDevice::rateDeviceSuitability(VkPhysicalDevice device)
 		and return the first one found
 	Used with isDeviceSuitable()		
 */
-void	PhysicalDevice::pickFirstSuitableDevice(std::vector<VkPhysicalDevice> devices)
+void	PhysicalDevice::pickFirstSuitableDevice
+			(std::vector<VkPhysicalDevice> devices, VkSurfaceKHR &surface)
 {
 
 	for (const auto& device : devices)
 	{
-		if (isDeviceSuitable(device)) 
+		if (isDeviceSuitable(device, surface)) 
 		{
 			ctx.physicalDevice = device;
 			break;
@@ -83,7 +97,8 @@ void	PhysicalDevice::pickFirstSuitableDevice(std::vector<VkPhysicalDevice> devic
 		throw std::runtime_error("failed to find a suitable GPU!");
 }
 
-bool	PhysicalDevice::isDeviceSuitable(VkPhysicalDevice device)
+bool	PhysicalDevice::isDeviceSuitable
+			(VkPhysicalDevice device, VkSurfaceKHR &surface)
 {
 	VkPhysicalDeviceProperties	deviceProperties;
 	VkPhysicalDeviceFeatures	deviceFeatures;
@@ -91,14 +106,44 @@ bool	PhysicalDevice::isDeviceSuitable(VkPhysicalDevice device)
 	vkGetPhysicalDeviceProperties(device, &deviceProperties);
 	vkGetPhysicalDeviceFeatures(device, &deviceFeatures);
 
-	QueueFamilyIndices indices = findQueueFamilies(device);
+	QueueFamilyIndices indices = findQueueFamilies(device, surface);
 
+	bool extensionsSupported = checkDeviceExtensionSupport(device);
+
+	bool swapChainAdequate = false;
+	if (extensionsSupported)
+	{
+		SwapChainSupportDetails swapChainSupport = SwapChain::querySwapChainSupport(device, surface);
+		swapChainAdequate = !swapChainSupport.formats.empty()
+		&& !swapChainSupport.presentModes.empty();
+	}
 
 	return deviceProperties.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU
-		&& deviceFeatures.geometryShader && indices.isComplete();
+		&& deviceFeatures.geometryShader && indices.isComplete() && extensionsSupported
+		&& swapChainAdequate;
 }
 
-QueueFamilyIndices	findQueueFamilies(VkPhysicalDevice &device)
+bool	PhysicalDevice::checkDeviceExtensionSupport(VkPhysicalDevice device)
+{
+	uint32_t extensionCount;
+	vkEnumerateDeviceExtensionProperties(device, nullptr, 
+						&extensionCount, nullptr);
+	
+	std::vector<VkExtensionProperties> availableExtensions(extensionCount);
+	vkEnumerateDeviceExtensionProperties(device, nullptr,
+						&extensionCount, availableExtensions.data());
+
+	std::set<std::string> requiredExtensions(deviceExtensions.begin(),
+												deviceExtensions.end());
+	for (const auto& extension : availableExtensions){
+		requiredExtensions.erase(extension.extensionName);
+	}
+
+	return requiredExtensions.empty();
+}
+
+
+QueueFamilyIndices	findQueueFamilies(VkPhysicalDevice &device, VkSurfaceKHR &surface)
 {
 	QueueFamilyIndices indices;
 
@@ -114,6 +159,10 @@ QueueFamilyIndices	findQueueFamilies(VkPhysicalDevice &device)
 	{
 		if (queueFamily.queueFlags & VK_QUEUE_GRAPHICS_BIT)
 			indices.graphicsFamily = i;
+		VkBool32 presentSupport = false;
+		vkGetPhysicalDeviceSurfaceSupportKHR(device, i, surface, &presentSupport);
+		if (presentSupport)
+			indices.presentFamily = i; 
 		if (indices.isComplete())
 		i++;
 	}

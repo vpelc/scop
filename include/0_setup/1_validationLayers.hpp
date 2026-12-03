@@ -25,7 +25,10 @@ const std::vector<const char*> validationLayers = {
 
 class ValidationLayers
 {
-  
+ 
+  private:
+    VkInstance                instance        = VK_NULL_HANDLE;
+    VkDebugUtilsMessengerEXT  debugMessenger  = VK_NULL_HANDLE; 
   
   public:
   
@@ -44,11 +47,6 @@ class ValidationLayers
                                   const VkAllocationCallbacks* pAllocator);
 
 
-  private:
-    VkInstance                instance        = VK_NULL_HANDLE;
-    VkDebugUtilsMessengerEXT  debugMessenger  = VK_NULL_HANDLE;
-
-      
 
 };
 

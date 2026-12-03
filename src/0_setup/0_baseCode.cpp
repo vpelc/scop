@@ -22,6 +22,7 @@ void  MyTriangleApp::initVulkan()
 {
   instance.emplace(ctx, layers);
   layers.setupDebugMessenger(ctx.instance);
+  windowSurface.emplace(ctx, window);
   physicalDevice.emplace(ctx);
   logicalDevice.emplace(ctx);
 }
