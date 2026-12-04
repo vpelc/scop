@@ -25,6 +25,8 @@ void  MyTriangleApp::initVulkan()
   windowSurface.emplace(ctx, window);
   physicalDevice.emplace(ctx);
   logicalDevice.emplace(ctx);
+  swapChain.emplace(ctx, window);
+  imageView.emplace(ctx, *swapChain);
 }
 
 

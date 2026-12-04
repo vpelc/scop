@@ -13,6 +13,7 @@ struct vk_context {
 	VkSurfaceKHR		surface			= VK_NULL_HANDLE;
 	VkQueue				graphicQueue	= VK_NULL_HANDLE;
 	VkQueue				presentQueue	= VK_NULL_HANDLE;
+	VkSwapchainKHR		swapChain		= VK_NULL_HANDLE;
 	// VkCommandPool		commandPool		= VK_NULL_HANDLE;	
 };
 

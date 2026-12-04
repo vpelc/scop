@@ -9,7 +9,9 @@
 #include "1_validationLayers.hpp"
 #include "2_physicalDevice.hpp"
 #include "3_logicalDevice.hpp"
-#include "1_presentation/0_windowSurface.hpp"
+#include "0_windowSurface.hpp"
+#include "1_swapChain.hpp"
+#include "2_imageView.hpp"
 #include "vk_context.hpp"
 
 #include <iostream>
@@ -47,7 +49,8 @@ class MyTriangleApp
     std::optional<PhysicalDevice> physicalDevice;
     std::optional<LogicalDevice>  logicalDevice;
     std::optional<WindowSurface>  windowSurface;
-    
+    std::optional<SwapChain>      swapChain;
+    std::optional<ImageView>      imageView;
 
     void  initWindow();
 

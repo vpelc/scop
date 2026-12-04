@@ -16,6 +16,7 @@ add_executable(scop
   src/0_setup/3_logicalDevice.cpp
   src/1_presentation/0_windowSurface.cpp
   src/1_presentation/1_swapChain.cpp
+  src/1_presentation/2_imageView.cpp
   #src/0_setup/5_swapChain.cpp
   #src/0_setup/6_imageViews.cpp
   #src/1_pipeline/0_renderPass.cpp
